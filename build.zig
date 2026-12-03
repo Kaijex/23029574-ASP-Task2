@@ -91,6 +91,9 @@ pub fn build(b: *std.Build) void {
     addTask(b, target, optimize, "task1a", "src/task1_message.zig");
     addTask(b, target, optimize, "task1b", "src/task1_stack.zig");
     addTask(b, target, optimize, "task1c", "src/task1_goo.zig");
+    addTask(b, target, optimize, "task2a", "src/task2_fiber.zig");
+    addTask(b, target, optimize, "task2b", "src/task2_scheduler.zig");
+    addTask(b, target, optimize, "task2c", "src/task2_data.zig");
 
     // This creates a top level step. Top level steps have a name and can be
     // invoked by name when running `zig build` (e.g. `zig build run`).

@@ -12,7 +12,7 @@ var goo_stack: [4096]u8 = undefined;
 var foo_ctx = ctx.Context{};
 var goo_ctx = ctx.Context{};
 
-// Builds a context that will start running `func` on `stack`.
+// Builds a context that will start running func on stack
 fn makeContext(stack: []u8, func: *const fn () noreturn) ctx.Context {
     // sp points to the END of the stack (stacks grow downwards)
     var sp: [*]u8 = stack.ptr + stack.len;
