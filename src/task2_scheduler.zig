@@ -1,10 +1,8 @@
-// Task 2b: the spec's scheduler example. Two fibers are spawned and do_it
-// runs them in FIFO order; each fiber hands control back with fiber_exit.
+// Task 2b
 const std = @import("std");
 const Fiber = @import("fiber.zig").Fiber;
 const sched = @import("scheduler.zig");
 
-// Global, so the fibers (and their stacks) never move.
 var f1: Fiber = undefined;
 var f2: Fiber = undefined;
 

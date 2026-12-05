@@ -1,11 +1,8 @@
-// Task 3a: yield. f1 prints, then yields so f2 can run, then resumes where it
-// left off and prints again. Expected order: fiber 1 before, fiber 2,
-// fiber 1 after.
+// Task 3a
 const std = @import("std");
 const Fiber = @import("fiber.zig").Fiber;
 const sched = @import("scheduler.zig");
 
-// Global, so the fibers (and their stacks) never move.
 var f1: Fiber = undefined;
 var f2: Fiber = undefined;
 

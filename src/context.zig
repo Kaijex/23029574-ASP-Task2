@@ -1,4 +1,6 @@
-// snapshot of the CPU - extern so the order matches the assembly
+// bindings for the provided assembly lib (/opt/asp/libcontext.a)
+// saved CPU state: rip, rsp + callee-saved regs
+// extern = same field order as the assembly expects
 pub const Context = extern struct {
     rip: ?*anyopaque = null,
     rsp: ?*anyopaque = null,
@@ -10,11 +12,11 @@ pub const Context = extern struct {
     r15: ?*anyopaque = null,
 };
 
-// save where we are right now
+// save current point into C
 pub extern fn get_context(c: *Context) c_int;
 
-/// Jumps to the state saved in `c`. Never returns normally.
+/// load c then jump there
 pub extern fn set_context(c: *Context) void;
 
-/// Saves the current state into `out`, then jumps to `in`.
+/// saves current into out, jump to in
 pub extern fn swap_context(out: *Context, in: *Context) void;

@@ -1,6 +1,4 @@
-// Task 2a: the foo example from Task 1, reworked to use the Fiber type.
-// f is declared first and initialised in place, so it never moves and the
-// stack pointer in its context stays valid.
+// Task 2a
 const std = @import("std");
 const ctx = @import("context.zig");
 const Fiber = @import("fiber.zig").Fiber;
